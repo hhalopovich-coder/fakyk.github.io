@@ -1,867 +1,106 @@
-<!DOCTYPE html>
-<html lang="ru">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>BIO Theme</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;700&display=swap" rel="stylesheet">
-<style>
-        :root {
-            --primary-glow-color: rgb(16, 196, 219);
-            --secondary-glow-color: rgb(15, 12, 245);
-            --text-glow-color: #ff0000;
-            --background-color: #000;
-            --text-color: #fff;
-            --card-background: #1a021a;
-            --avatar-glow: #ff4d4d;
-        }
-
-        * {
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            -webkit-text-size-adjust: 100%;
-        }
-
-        body {
-            background-color: var(--background-color);
-            color: var(--text-color);
-            font-family: 'Exo 2', sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            min-height: 100dvh;
-            margin: 0;
-            padding: 20px;
-            position: relative;
-            overflow-x: hidden;
-            overflow-y: auto;
-        }
-
-        #bg-video {
-            position: fixed;
-            top: 0;
-            left: 0;
-            min-width: 100%;
-            min-height: 100%;
-            width: auto;
-            height: auto;
-            object-fit: cover;
-            z-index: -1;
-            opacity: 0.3;
-        }
-
-        /* ===== AVATAR TOP-LEFT ===== */
-        .avatar-wrapper {
-            position: fixed;
-            top: 24px;
-            left: 24px;
-            z-index: 100;
-        }
-
-        .avatar-img {
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid var(--avatar-glow);
-            box-shadow: 0 0 12px var(--avatar-glow), 0 0 24px rgba(255, 77, 77, 0.3);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            display: block;
-        }
-
-        .avatar-img:hover {
-            transform: scale(1.1);
-            box-shadow: 0 0 20px var(--avatar-glow), 0 0 40px rgba(255, 77, 77, 0.5);
-        }
-
-        .page-wrapper {
-            display: flex;
-            justify-content: center;
-            align-items: stretch;
-            gap: 30px;
-            width: 100%;
-            max-width: 1250px;
-            min-height: calc(100vh - 40px);
-            min-height: calc(100dvh - 40px);
-            position: relative;
-            z-index: 1;
-        }
-
-        .container {
-            flex: 1;
-            max-width: 900px;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        header {
-            margin-bottom: 40px;
-        }
-
-        .logo-text {
-            font-size: 4rem;
-            font-weight: 700;
-            margin: 0;
-            background: linear-gradient(90deg, var(--text-glow-color), var(--primary-glow-color));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            color: transparent;
-            text-shadow: 0 0 10px var(--primary-glow-color);
-            word-break: break-word;
-        }
-
-        .subtitle {
-            font-size: 1.2rem;
-            color: #ddd;
-            letter-spacing: 2px;
-            margin: 0;
-        }
-
-        .social-links {
-            margin-top: 20px;
-            display: flex;
-            justify-content: center;
-            gap: 16px;
-            flex-wrap: wrap;
-        }
-
-        .social-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: rgba(0, 0, 0, 0.6);
-            border: 2px solid var(--primary-glow-color);
-            box-shadow: 0 0 10px var(--primary-glow-color);
-            cursor: pointer;
-            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-            text-decoration: none;
-        }
-
-        .social-icon svg {
-            width: 26px;
-            height: 26px;
-            fill: var(--text-color);
-        }
-
-        .social-icon.discord {
-            border-color: #5865F2;
-            box-shadow: 0 0 10px #5865F2;
-        }
-
-        .social-icon.telegram {
-            border-color: #0088cc;
-            box-shadow: 0 0 10px #0088cc;
-        }
-
-        .social-icon:hover {
-            transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 0 18px var(--text-glow-color);
-        }
-
-        .social-icon:active {
-            transform: scale(0.92);
-            box-shadow: 0 0 25px var(--text-glow-color);
-        }
-
-        .info-card {
-            background: transparent;
-            border: 2px solid var(--primary-glow-color);
-            border-radius: 20px;
-            padding: 30px;
-            box-shadow: 0 0 15px var(--primary-glow-color), inset 0 0 15px var(--primary-glow-color);
-            position: relative;
-        }
-
-        .info-title {
-            font-size: 1.8rem;
-            margin-top: 0;
-            margin-bottom: 30px;
-            background: linear-gradient(90deg, var(--primary-glow-color), var(--secondary-glow-color));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            color: transparent;
-            text-shadow: 0 0 8px var(--secondary-glow-color);
-        }
-
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            text-align: left;
-        }
-
-        .info-box {
-            background-color: var(--card-background);
-            padding: 25px;
-            border-radius: 15px;
-            border: 1px solid var(--text-glow-color);
-            box-shadow: 0 0 10px var(--text-glow-color);
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .info-box:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 0 20px var(--text-glow-color);
-        }
-
-        .info-box h3 {
-            margin-top: 0;
-            font-size: 1.4rem;
-            color: var(--text-glow-color);
-            text-shadow: 0 0 5px var(--text-glow-color);
-        }
-
-        .info-box p {
-            font-size: 1rem;
-            line-height: 1.6;
-            color: #ccc;
-            margin-bottom: 0;
-        }
-
-        /* ===== GITHUB BUTTON ===== */
-        .github-section {
-            margin-top: 30px;
-            display: flex;
-            justify-content: center;
-        }
-
-        .github-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 14px;
-            padding: 16px 40px;
-            border-radius: 16px;
-            border: 2px solid #8b5cf6;
-            background: var(--card-background);
-            color: #fff;
-            font-family: 'Exo 2', sans-serif;
-            font-size: 1.15rem;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            text-decoration: none;
-            cursor: pointer;
-            box-shadow: 0 0 14px rgba(139, 92, 246, 0.5), inset 0 0 14px rgba(139, 92, 246, 0.15);
-            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .github-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.2), transparent);
-            transition: left 0.5s ease;
-        }
-
-        .github-btn:hover::before {
-            left: 100%;
-        }
-
-        .github-btn:hover {
-            transform: translateY(-4px) scale(1.04);
-            box-shadow: 0 0 28px rgba(139, 92, 246, 0.8), inset 0 0 18px rgba(139, 92, 246, 0.25);
-            border-color: var(--primary-glow-color);
-        }
-
-        .github-btn:active {
-            transform: scale(0.94);
-            box-shadow: 0 0 35px rgba(139, 92, 246, 1);
-        }
-
-        .github-btn svg {
-            width: 32px;
-            height: 32px;
-            fill: #fff;
-            flex-shrink: 0;
-            filter: drop-shadow(0 0 6px rgba(139, 92, 246, 0.7));
-        }
-
-        .github-btn span {
-            text-shadow: 0 0 8px rgba(139, 92, 246, 0.6);
-        }
-
-        /* ===== RIGHT SIDEBAR ===== */
-        .sidebar-right {
-            width: 220px;
-            flex-shrink: 0;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            gap: 0;
-        }
-
-        .sidebar-card {
-            background: transparent;
-            border: 2px solid var(--primary-glow-color);
-            border-radius: 20px;
-            padding: 24px 16px;
-            box-shadow: 0 0 15px var(--primary-glow-color), inset 0 0 15px var(--primary-glow-color);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 18px;
-        }
-
-        .sidebar-title {
-            font-size: 1.1rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin: 0;
-            background: linear-gradient(90deg, var(--primary-glow-color), var(--secondary-glow-color));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            color: transparent;
-            text-align: center;
-        }
-
-        .sidebar-divider {
-            width: 80%;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--primary-glow-color), transparent);
-            border: none;
-            margin: 0;
-        }
-
-        .tg-user-btn {
-            width: 100%;
-            padding: 14px 12px;
-            border-radius: 14px;
-            border: 1px solid #0088cc;
-            background: var(--card-background);
-            color: #fff;
-            font-family: 'Exo 2', sans-serif;
-            font-size: 0.95rem;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-            cursor: pointer;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            box-shadow: 0 0 10px rgba(0, 136, 204, 0.4);
-            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .tg-user-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(0, 136, 204, 0.15), transparent);
-            transition: left 0.5s ease;
-        }
-
-        .tg-user-btn:hover::before {
-            left: 100%;
-        }
-
-        .tg-user-btn:hover {
-            transform: translateY(-3px) scale(1.03);
-            box-shadow: 0 0 22px rgba(0, 136, 204, 0.7);
-            border-color: var(--primary-glow-color);
-        }
-
-        .tg-user-btn:active {
-            transform: scale(0.95);
-            box-shadow: 0 0 28px rgba(0, 136, 204, 0.9);
-        }
-
-        .tg-user-btn svg {
-            width: 22px;
-            height: 22px;
-            fill: #0088cc;
-            flex-shrink: 0;
-        }
-
-        .tg-user-btn .tg-btn-info {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            line-height: 1.2;
-            min-width: 0;
-        }
-
-        .tg-btn-name {
-            font-size: 0.95rem;
-            color: #fff;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            max-width: 100%;
-        }
-
-        .tg-btn-username {
-            font-size: 0.72rem;
-            color: #0088cc;
-            font-weight: 400;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            max-width: 100%;
-        }
-
-        /* ===== TABLET — до 900px ===== */
-        @media (max-width: 900px) {
-            body {
-                padding: 16px;
-                align-items: flex-start;
-            }
-
-            .avatar-wrapper {
-                top: 16px;
-                left: 16px;
-            }
-
-            .avatar-img {
-                width: 120px;
-                height: 120px;
-            }
-
-            .page-wrapper {
-                flex-direction: column;
-                align-items: center;
-                min-height: auto;
-                gap: 24px;
-                padding-top: 80px;
-            }
-
-            .container {
-                max-width: 100%;
-            }
-
-            header {
-                margin-bottom: 28px;
-            }
-
-            .logo-text {
-                font-size: 3.2rem;
-            }
-
-            .info-card {
-                padding: 24px;
-            }
-
-            .info-title {
-                font-size: 1.5rem;
-                margin-bottom: 22px;
-            }
-
-            .sidebar-right {
-                width: 100%;
-                max-width: 500px;
-            }
-
-            .sidebar-card {
-                flex-direction: row;
-                flex-wrap: wrap;
-                justify-content: center;
-                padding: 18px;
-                gap: 14px;
-            }
-
-            .sidebar-title {
-                width: 100%;
-            }
-
-            .sidebar-divider {
-                width: 100%;
-            }
-
-            .tg-user-btn {
-                width: auto;
-                flex: 1;
-                min-width: 160px;
-            }
-        }
-
-        /* ===== MOBILE — до 600px ===== */
-        @media (max-width: 600px) {
-            body {
-                padding: 12px;
-            }
-
-            .avatar-wrapper {
-                top: 12px;
-                left: 12px;
-            }
-
-            .avatar-img {
-                width: 104px;
-                height: 104px;
-                border-width: 2px;
-                box-shadow: 0 0 8px var(--avatar-glow), 0 0 16px rgba(255, 77, 77, 0.25);
-            }
-
-            .page-wrapper {
-                gap: 18px;
-                padding-top: 70px;
-            }
-
-            header {
-                margin-bottom: 22px;
-            }
-
-            .logo-text {
-                font-size: 2.4rem;
-            }
-
-            .subtitle {
-                font-size: 1rem;
-                letter-spacing: 1.5px;
-            }
-
-            .social-links {
-                margin-top: 16px;
-                gap: 14px;
-            }
-
-            .social-icon {
-                width: 44px;
-                height: 44px;
-            }
-
-            .social-icon svg {
-                width: 22px;
-                height: 22px;
-            }
-
-            .info-card {
-                padding: 18px 14px;
-                border-radius: 16px;
-                box-shadow: 0 0 10px var(--primary-glow-color), inset 0 0 10px var(--primary-glow-color);
-            }
-
-            .info-title {
-                font-size: 1.3rem;
-                margin-bottom: 18px;
-            }
-
-            .info-grid {
-                grid-template-columns: 1fr;
-                gap: 14px;
-            }
-
-            .info-box {
-                padding: 18px 16px;
-                border-radius: 12px;
-            }
-
-            .info-box h3 {
-                font-size: 1.2rem;
-            }
-
-            .info-box p {
-                font-size: 0.92rem;
-            }
-
-            .github-section {
-                margin-top: 22px;
-            }
-
-            .github-btn {
-                padding: 14px 24px;
-                font-size: 1rem;
-                gap: 10px;
-                border-radius: 14px;
-                width: 100%;
-            }
-
-            .github-btn svg {
-                width: 26px;
-                height: 26px;
-            }
-
-            .sidebar-right {
-                max-width: 100%;
-            }
-
-            .sidebar-card {
-                flex-direction: column;
-                padding: 16px 14px;
-                gap: 12px;
-                border-radius: 16px;
-                box-shadow: 0 0 10px var(--primary-glow-color), inset 0 0 10px var(--primary-glow-color);
-            }
-
-            .sidebar-title {
-                font-size: 1rem;
-            }
-
-            .tg-user-btn {
-                width: 100%;
-                min-width: unset;
-                padding: 12px 14px;
-                border-radius: 12px;
-                font-size: 0.9rem;
-                gap: 10px;
-            }
-
-            .tg-user-btn svg {
-                width: 20px;
-                height: 20px;
-            }
-
-            .tg-btn-name {
-                font-size: 0.9rem;
-            }
-
-            .tg-btn-username {
-                font-size: 0.7rem;
-            }
-        }
-
-        /* ===== VERY SMALL — до 380px ===== */
-        @media (max-width: 380px) {
-            body {
-                padding: 8px;
-            }
-
-            .avatar-wrapper {
-                top: 8px;
-                left: 8px;
-            }
-
-            .avatar-img {
-                width: 88px;
-                height: 88px;
-            }
-
-            .page-wrapper {
-                padding-top: 60px;
-            }
-
-            .logo-text {
-                font-size: 2rem;
-            }
-
-            .subtitle {
-                font-size: 0.9rem;
-            }
-
-            .social-icon {
-                width: 40px;
-                height: 40px;
-            }
-
-            .social-icon svg {
-                width: 20px;
-                height: 20px;
-            }
-
-            .info-card {
-                padding: 14px 10px;
-            }
-
-            .info-title {
-                font-size: 1.1rem;
-                margin-bottom: 14px;
-            }
-
-            .info-box {
-                padding: 14px 12px;
-            }
-
-            .info-box h3 {
-                font-size: 1.05rem;
-            }
-
-            .info-box p {
-                font-size: 0.85rem;
-            }
-
-            .github-btn {
-                padding: 12px 18px;
-                font-size: 0.9rem;
-            }
-
-            .github-btn svg {
-                width: 22px;
-                height: 22px;
-            }
-
-            .sidebar-card {
-                padding: 14px 10px;
-            }
-
-            .sidebar-title {
-                font-size: 0.9rem;
-                letter-spacing: 1px;
-            }
-
-            .tg-user-btn {
-                padding: 10px 12px;
-            }
-        }
-
-        /* ===== LANDSCAPE PHONE ===== */
-        @media (max-height: 500px) and (orientation: landscape) {
-            body {
-                align-items: flex-start;
-                padding: 10px;
-            }
-
-            .avatar-wrapper {
-                top: 10px;
-                left: 10px;
-            }
-
-            .avatar-img {
-                width: 88px;
-                height: 88px;
-            }
-
-            .page-wrapper {
-                flex-direction: row;
-                flex-wrap: wrap;
-                min-height: auto;
-                gap: 16px;
-                padding-top: 60px;
-            }
-
-            header {
-                margin-bottom: 16px;
-            }
-
-            .logo-text {
-                font-size: 2.2rem;
-            }
-
-            .info-card {
-                padding: 16px;
-            }
-
-            .info-title {
-                margin-bottom: 16px;
-                font-size: 1.3rem;
-            }
-
-            .sidebar-right {
-                width: 100%;
-            }
-
-            .sidebar-card {
-                flex-direction: row;
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 10px;
-                padding: 14px;
-            }
-
-            .tg-user-btn {
-                flex: 1;
-                min-width: 160px;
-                width: auto;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="Fakyk, developer. Find me on GitHub or get in touch on Telegram.">
+  <title>Fakyk — Info</title>
+  <link rel="icon" href="art/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="content.js"></script>
+  <script defer src="crane.js"></script>
+  <script defer src="site.js"></script>
 </head>
 <body>
-    <video autoplay muted loop playsinline id="bg-video">
-        <source src="background.mp4" type="video/mp4">
-    </video>
-
-    <!-- AVATAR TOP-LEFT -->
-    <div class="avatar-wrapper">
-        <img src="avatar.png" alt="avatar" class="avatar-img">
-    </div>
-
-    <div class="page-wrapper">
-        <!-- MAIN CONTENT -->
-        <div class="container">
-            <header>
-                <h1 class="logo-text">Fakyk</h1>
-                <p class="subtitle">INFO</p>
-                <div class="social-links">
-                    <a href="https://discord.com/" class="social-icon discord" target="_blank" rel="noopener noreferrer" aria-label="Discord">
-                        <svg viewBox="0 0 245 240" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M104.4 104.9c-5.7 0-10.2 5-10.2 11.1s4.6 11.1 10.2 11.1c5.7 0 10.2-5 10.2-11.1.1-6.1-4.5-11.1-10.2-11.1zm36.2 0c-5.7 0-10.2 5-10.2 11.1s4.6 11.1 10.2 11.1c5.7 0 10.2-5 10.2-11.1s-4.5-11.1-10.2-11.1z"/>
-                            <path d="M189.5 20h-134C42.2 20 30 32.2 30 47.6v132.9c0 15.4 12.2 27.6 25.5 27.6h113.4l-5.3-18.5 12.8 11.9 12.1 11.3 21.5 18.2V47.6C210 32.2 201.7 20 189.5 20zm-38.6 135.2s-3.6-4.3-6.6-8.1c13.1-3.7 18.1-11.9 18.1-11.9-4.1 2.7-8 4.6-11.5 5.9-5 2.1-9.8 3.5-14.5 4.3-9.6 1.8-18.4 1.3-25.9-.1-5.7-1.1-10.6-2.7-14.7-4.3-2.3-.9-4.8-2-7.3-3.4-.3-.2-.6-.3-.9-.5-.2-.1-.3-.2-.4-.2-1.8-1-2.8-1.7-2.8-1.7s4.8 8 17.5 11.8c-3 3.8-6.7 8.3-6.7 8.3-22.1-.7-30.5-15.2-30.5-15.2 0-32.2 14.4-58.3 14.4-58.3 14.4-10.8 28.1-10.5 28.1-10.5l1 1.2c-18 5.2-26.3 13.1-26.3 13.1s2.2-1.2 5.9-2.9c10.7-4.7 19.2-6 22.7-6.3.6-.1 1.1-.2 1.7-.2 6.1-.8 13-1 20.2-.2 9.5 1.1 19.7 3.9 30.1 9.6 0 0-7.9-7.5-24.9-12.7l1.4-1.6s13.7-.3 28.1 10.5c0 0 14.4 26.1 14.4 58.3 0 0-8.5 14.5-30.6 15.2z"/>
-                        </svg>
-                    </a>
-                    <a href="https://t.me/fakykk" class="social-icon telegram" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
-                        <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M20 120c0 55.2 44.8 100 100 100s100-44.8 100-100S175.2 20 120 20 20 64.8 20 120zm151.4-35.6l-18.4 86.9c-1.4 6.3-5.1 7.8-10.3 4.8l-28.4-20.9-13.7 13.2c-1.5 1.5-2.7 2.7-5.6 2.7l2-28.7 52.3-47.2c2.3-2.1-.5-3.2-3.5-1.1L83 134.2l-27.7-8.6c-6-1.9-6.2-6-1.3-8.8l108.3-49.8c5.1-2.3 9.6 1.2 8.1 7.4z"/>
-                        </svg>
-                    </a>
-                </div>
-            </header>
-
-            <main class="info-card">
-                <h2 class="info-title">◆ INFORMATION ◆</h2>
-                <div class="info-grid">
-                    <div class="info-box">
-                        <h3>KERNEL</h3>
-                        <p>6.1</p>
-                    </div>
-                </div>
-
-                <!-- GitHub Button -->
-                <div class="github-section">
-                    <a href="https://github.com/hhalopovich-coder" target="_blank" rel="noopener noreferrer" class="github-btn">
-                        <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-                            <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-                        </svg>
-                        <span>GitHub</span>
-                    </a>
-                </div>
-            </main>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="telegram" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M21.84 2.65c-.38-.12-.94-.07-1.55.18L2.15 10.16c-1.34.54-1.37 1.29-.24 1.65l4.84 1.52L18 6.3c.51-.31.91-.12.53.22L9.4 14.78l-.36 5.06c.5 0 .71-.2.99-.47l2.37-2.31 4.93 3.65c.89.5 1.53.24 1.75-.82L22.5 4c.13-.76-.15-1.21-.66-1.35Z"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .65a11.6 11.6 0 0 0-3.67 22.61c.58.11.8-.25.8-.56v-2.17c-3.24.7-3.92-1.37-3.92-1.37-.53-1.35-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.71 1.25 3.37.95.1-.74.4-1.25.73-1.54-2.58-.3-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.2-3.13-.12-.3-.52-1.48.11-3.08 0 0 .97-.31 3.2 1.19a11 11 0 0 1 5.83 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.08.75.82 1.2 1.86 1.2 3.13 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .65Z"/></symbol>
+    <symbol id="flake" viewBox="0 0 24 24"><path d="M12 2v20M3.34 7l17.32 10M3.34 17l17.32-10M9 3l3 3 3-3M9 21l3-3 3 3M3 10l4-1-1-4m12 14-1-4 4-1M3 14l4 1-1 4M18 5l-1 4 4 1"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19m-7-7 7 7 7-7"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 15H3V6a3 3 0 0 1 3-3h9v1"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3" d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M6.8 4.7a1 1 0 0 1 1.5-.8l12 7.3a1 1 0 0 1 0 1.7l-12 7.3a1 1 0 0 1-1.5-.9z"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+  </svg>
+  <main>
+    <section id="home" class="hero" aria-labelledby="name">
+      <div class="scene" aria-hidden="true">
+        <div class="landscape">
+          <picture class="sky">
+            <source media="(max-width: 529px), (max-width: 740px) and (min-height: 511px)" srcset="art/sky-small.webp">
+            <img src="art/sky.webp" alt="" fetchpriority="high">
+          </picture>
+          <picture class="pagoda">
+            <source media="(max-width: 529px), (max-width: 740px) and (min-height: 511px)" srcset="art/pagoda-small.webp">
+            <img src="art/pagoda.webp" alt="">
+          </picture>
+          <picture class="trees">
+            <source media="(max-width: 529px), (max-width: 740px) and (min-height: 511px)" srcset="art/trees-small.webp">
+            <img src="art/trees.webp" alt="">
+          </picture>
+          <div class="sunlight"></div>
+          <canvas id="flock"></canvas>
         </div>
-
-        <!-- RIGHT SIDEBAR -->
-        <aside class="sidebar-right">
-            <div class="sidebar-card">
-                <h3 class="sidebar-title">◆ the best ◆</h3>
-                <hr class="sidebar-divider">
-
-                <a href="https://t.me/popiiko" target="_blank" rel="noopener noreferrer" class="tg-user-btn">
-                    <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M20 120c0 55.2 44.8 100 100 100s100-44.8 100-100S175.2 20 120 20 20 64.8 20 120zm151.4-35.6l-18.4 86.9c-1.4 6.3-5.1 7.8-10.3 4.8l-28.4-20.9-13.7 13.2c-1.5 1.5-2.7 2.7-5.6 2.7l2-28.7 52.3-47.2c2.3-2.1-.5-3.2-3.5-1.1L83 134.2l-27.7-8.6c-6-1.9-6.2-6-1.3-8.8l108.3-49.8c5.1-2.3 9.6 1.2 8.1 7.4z"/>
-                    </svg>
-                    <span class="tg-btn-info">
-                        <span class="tg-btn-name">Zarto</span>
-                        <span class="tg-btn-username">@popiiko</span>
-                    </span>
-                </a>
-
-                <a href="https://t.me/FamiikLove" target="_blank" rel="noopener noreferrer" class="tg-user-btn">
-                    <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M20 120c0 55.2 44.8 100 100 100s100-44.8 100-100S175.2 20 120 20 20 64.8 20 120zm151.4-35.6l-18.4 86.9c-1.4 6.3-5.1 7.8-10.3 4.8l-28.4-20.9-13.7 13.2c-1.5 1.5-2.7 2.7-5.6 2.7l2-28.7 52.3-47.2c2.3-2.1-.5-3.2-3.5-1.1L83 134.2l-27.7-8.6c-6-1.9-6.2-6-1.3-8.8l108.3-49.8c5.1-2.3 9.6 1.2 8.1 7.4z"/>
-                    </svg>
-                    <span class="tg-btn-info">
-                        <span class="tg-btn-name">Famiik</span>
-                        <span class="tg-btn-username">@FamiikLove</span>
-                    </span>
-                </a>
-            
+        <div class="cinema"><video muted playsinline loop preload="none" tabindex="-1"></video></div>
+      </div>
+      <canvas id="snowfall" aria-hidden="true"></canvas>
+      <header class="wrap header">
+        <a href="#home" class="brand"><img id="avatar" alt="" width="46" height="46"><span data-name>Fakyk</span></a>
+        <div class="preferences">
+          <button id="motion" aria-label="Pause animation" title="Pause animation"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+          <button id="snow" role="switch" aria-checked="false" aria-label="Snow"><svg aria-hidden="true"><use href="#flake"/></svg><span>Snow</span><i></i></button>
+          <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i></button>
+        </div>
+        <nav aria-label="Main" id="nav">
+          <a href="#home" aria-current="location">Home</a>
+          <a href="#friends">Friends</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+      <div class="wrap intro">
+        <div class="hero-text">
+          <p class="eyebrow">Info</p>
+          <h1 id="name"><span data-name>Fakyk</span><img class="wordmark" src="art/fakyk.webp" width="1300" height="520" alt=""><img class="seal" src="art/seal.svg" alt=""></h1>
+          <div class="about"><span id="role"></span><span id="detail"></span></div>
+          <div class="actions">
+            <a class="action primary" data-link="telegram" target="_blank" rel="noopener noreferrer"><svg><use href="#telegram"/></svg>Telegram<svg><use href="#arrow"/></svg></a>
+            <a class="action" data-link="github" target="_blank" rel="noopener noreferrer"><svg><use href="#github"/></svg>GitHub<svg><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <button id="crane" type="button" aria-label="Make the paper crane fly" title="Make the paper crane fly"><canvas aria-hidden="true"></canvas></button>
+      <div class="wrap hero-foot">
+        <a class="scroll" href="#friends"><span class="circle"><svg><use href="#down"/></svg></span><span>Friends</span></a>
+        <button id="film" aria-pressed="false"><span class="circle"><svg><use href="#play"/></svg></span><span id="film-text">Play video</span></button>
+      </div>
+    </section>
+    <div class="wrap content">
+      <div class="columns">
+        <section id="friends" aria-labelledby="friend-title">
+          <h2 id="friend-title">Friends</h2>
+          <div id="people"></div>
+        </section>
+        <section id="contact" aria-labelledby="contact-title">
+          <h2 id="contact-title">Contact</h2>
+          <div class="contacts">
+            <div class="row" id="telegram-row">
+              <a class="handle" data-link="telegram" target="_blank" rel="noopener noreferrer"><span class="portrait"><svg><use href="#telegram"/></svg></span><span><strong>Telegram</strong><small id="nickname"></small></span></a>
+              <button id="copy-name" title="Copy Telegram username" aria-label="Copy Telegram username"><svg><use href="#copy"/></svg></button>
             </div>
-        </aside>
+            <a class="row" data-link="github" target="_blank" rel="noopener noreferrer"><span class="portrait"><svg><use href="#github"/></svg></span><span><strong>GitHub</strong><small id="git-name"></small></span><svg><use href="#arrow"/></svg></a>
+            <a class="row" data-link="discord" target="_blank" rel="noopener noreferrer" hidden><span class="portrait">D</span><strong>Discord</strong><svg><use href="#arrow"/></svg></a>
+          </div>
+        </section>
+      </div>
+      <footer><span>© <span id="year"></span> <span data-name>Fakyk</span></span><a href="#home">Back to top <svg><use href="#down"/></svg></a></footer>
     </div>
-</body>
-</html>
+  </main>
+  <template id="friend">
+    <a class="row friend" target="_blank" rel="noopener noreferrer"><span class="portrait"></span><span><strong></strong><small></small></span><svg><use href="#arrow"/></svg></a>
+  </template>
+  <div class="toast" role="status"></div>
+  <noscript><p>Enable JavaScript to view contacts and the interactive scene.</p></noscript>
 </body>
 </html>
